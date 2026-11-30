@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App de corridas estilo Uber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="phone">
+
+
+  <section class="screen active" id="home">
+    <div class="tabs-top"><span class="on">🚗 Corridas</span><span>📦 Entregas</span></div>
+    <button class="search-bar" data-go="busca">
+      <span>🔍 Para onde?</span><span class="pill" data-go="agendar">🕒 Agora ▾</span>
+    </button>
+    <ul class="list" id="recentes"></ul>
+    <h3>Sugestões</h3>
+    <div class="cards3">
+      <button class="sug" data-go="busca">🚗<small>Corrida</small></button>
+      <button class="sug">📦<small>Pacote</small></button>
+      <button class="sug">⏱️<small>Por hora</small></button>
+    </div>
+    <h3>Formas de economizar</h3>
+    <div class="banner">Um motorista, várias paradas<br><small>Experimente o Vai! por hora</small></div>
+    <nav class="bottom">
+      <button class="on" data-go="home">🏠<small>Início</small></button>
+      <button>🧩<small>Serviços</small></button>
+      <button data-go="viagens">🧾<small>Atividade</small></button>
+      <button>👤<small>Conta</small></button>
+    </nav>
+  </section>
+
+  
+  <section class="screen" id="corrida">
+    <div class="map" data-map="rota"></div>
+    <button class="back" data-back>←</button>
+    <div class="sheet">
+      <p class="aviso">Tarifas um pouco mais altas por maior demanda</p>
+      <ul class="list" id="opcoes"></ul>
+      <p class="pay">💵 Dinheiro</p>
+      <button class="btn" id="confirmar">Confirmar Vai! Comum</button>
+    </div>
+  </section>
+
+  
+  <section class="screen" id="busca">
+    <header class="top"><button data-back>←</button><span class="chip">👤 Trocar passageiro ▾</span></header>
+    <div class="inputs">
+      <input id="origem" placeholder="Digite o local de embarque" value="Minha localização">
+      <input id="destino" placeholder="Para onde?">
+      <button class="plus" data-go="paradas">＋</button>
+    </div>
+    <p class="saved">⭐ Lugares salvos</p>
+    <ul class="list" id="lugares"></ul>
+  </section>
+
+ 
+  <section class="screen" id="paradas">
+    <header class="top"><button data-back>←</button></header>
+    <div class="inputs stops">
+      <input value="Rua das Flores, 36">
+      <input id="parada1" placeholder="Adicionar parada">
+      <input id="parada2" placeholder="Adicionar parada">
+      <p class="hint">Agora você pode adicionar várias paradas</p>
+    </div>
+    <div class="map short" data-map="cidade"></div>
+    <button class="btn fixed" data-go="corrida">Concluir</button>
+  </section>
+
+ 
+  <section class="screen" id="embarque">
+    <div class="map" data-map="zona"></div>
+    <button class="back" data-back>←</button>
+    <div class="sheet">
+      <h4>Escolha o local de embarque</h4>
+      <div class="field"><span id="zonaTxt">Shopping Central</span><button class="mini" id="trocarZona">Trocar</button></div>
+      <p class="zona" id="zonaDesc">Shopping Central — entrada principal</p>
+      <button class="btn" data-go="corrida">Confirmar embarque</button>
+    </div>
+  </section>
+
+  
+  <section class="screen" id="agendar">
+    <div class="sheet full">
+      <h4>Agendar corrida</h4>
+      <input type="date" id="dataViagem">
+      <input type="time" id="horaViagem" value="09:05">
+      <p class="hint" id="resumoAgenda"></p>
+      <button class="btn" id="salvarHora">Definir horário</button>
+    </div>
+  </section>
+
+
+  <section class="screen" id="viagens">
+    <header class="top"><button data-back>←</button></header>
+    <h2 class="title">Minhas viagens</h2>
+    <div class="tabs-line" id="filtros">
+      <button class="on" data-f="todas">Todas</button>
+      <button data-f="pessoal">Pessoal</button>
+      <button data-f="trabalho">Trabalho</button>
+    </div>
+    <div id="historico"></div>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
